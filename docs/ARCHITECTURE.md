@@ -1,0 +1,3 @@
+# Architecture
+
+Claude Code and Pi (the harnesses) send requests to agentgateway on port 4000 using virtual keys. agentgateway checks the key, applies PII guardrails and budgets, logs the request, and forwards it to Ollama (qwen3 fast and smart) on port 11434. For tools, the harnesses call the gateway's /mcp endpoint with an MCP key. The gateway attaches the GitHub token and forwards the call to the GitHub remote MCP server, limited to my Lab 17 repo.
