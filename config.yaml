@@ -61,10 +61,10 @@ llm:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_CLAUDE_KEY
+      - keyHash: sha256:a77411e4ebb4f29446458a9523503964d8d9f5b60879cd414ee360b55477a9a7
         metadata:
           name: claude-code          # budgets require metadata.name
-          user: TODO_your_student_id
+          user: 991687341
         allowedModels: ["fast", "smart"]
         budgets:
         - name: daily-usd
@@ -74,10 +74,10 @@ llm:
           window:
             rolling: 24h
           onBudgetExceeded: Block
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_PI_KEY
+      - keyHash: sha256:ffd1d7c85f0bb8a90ca313c45c8d1fd526e65b3601b380ee2c0a3bf22e8ecd63
         metadata:
           name: pi
-          user: TODO_your_student_id
+          user: 991687341
         allowedModels: ["fast", "smart"]
         budgets:
         - name: daily-tokens
@@ -113,14 +113,14 @@ llm:
   - name: fast
     provider: ollama
     params:
-      model: qwen3:1.7b              # TODO: your small model
+      model: qwen3:1.7b
     defaults:                        # "prompt settings": used only when the client leaves them out
       temperature: 0.2
       max_tokens: 1024
   - name: smart
     provider: ollama
     params:
-      model: qwen3:4b                # TODO: your larger model
+      model: qwen3:4b
     defaults:
       temperature: 0.2
       max_tokens: 2048
@@ -132,10 +132,10 @@ mcp:
     apiKey:
       mode: strict
       keys:
-      - keyHash: sha256:TODO_REPLACE_WITH_HASH_OF_MCP_KEY
+      - keyHash: sha256:00d050a71ed666f90055b03e19e10ba74354ca1b1b9ca8ea4c36fc6232d15421
         metadata:
           name: mcp-client
-          user: TODO_your_student_id
+          user: 991687341
     # ...and the gateway, not the harness, holds the GitHub token.
     backendAuth:
       key:
