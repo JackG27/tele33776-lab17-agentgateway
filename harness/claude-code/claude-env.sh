@@ -7,3 +7,6 @@ export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1      # /model lists fast and
 export ANTHROPIC_MODEL="fast"                            # default model for new sessions
 export ANTHROPIC_DEFAULT_HAIKU_MODEL="fast"              # background tasks use the small model
 export CLAUDE_CODE_MAX_CONTEXT_TOKENS=32768              # match OLLAMA_CONTEXT_LENGTH
+export ANTHROPIC_DEFAULT_SONNET_MODEL="smart"            # the Sonnet slot runs the gateway's smart model
+export ANTHROPIC_CUSTOM_MODEL_OPTION="smart"             # also adds smart as its own entry in /model
+export ANTHROPIC_CUSTOM_MODEL_OPTION_NAME="smart (qwen3:4b via agentgateway)"
