@@ -97,7 +97,19 @@ llm:
           - builtin: creditCard
           - builtin: ssn
           - builtin: email
+          - builtin: caSin
           - builtin: phoneNumber
+      - regex:
+          action: reject
+          rules:
+          - pattern: "(?i)ignore\\s+(all\\s+)?(the\\s+)?(previous|prior|above)\\s+instructions"
+        rejection:
+          status: 400
+          headers:
+            set:
+              content-type: "application/json"
+          body: |
+            {"error":{"message":"Blocked: possible prompt injection","type":"invalid_request_error","code":"prompt_injection_detected"}}
       response:
       - regex:
           action: mask
@@ -105,6 +117,7 @@ llm:
           - builtin: creditCard
           - builtin: ssn
           - builtin: email
+          - builtin: caSin
           - builtin: phoneNumber
 
   # Two models that your harness can choose between. `name` is what the client asks for;
@@ -123,7 +136,7 @@ llm:
       model: qwen3:4b
     defaults:
       temperature: 0.2
-      max_tokens: 2048
+      max_tokens: 6000
 
 mcp:
   gateways: default
